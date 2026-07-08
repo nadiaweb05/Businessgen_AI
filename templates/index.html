@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BusinessGen AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- Background Blur -->
+<!-- ===================================== -->
+
+<div class="blur blur1"></div>
+<div class="blur blur2"></div>
+
+<div class="container">
+
+    <!-- ===================================== -->
+    <!-- HERO -->
+    <!-- ===================================== -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <div class="badge">
+                ✨ Powered by Flask • Gemini • Local AI
+            </div>
+
+            <h1>
+
+                <span class="gradient">
+                    BusinessGen
+                </span>
+
+                AI
+
+            </h1>
+
+            <p>
+
+                Masukkan modal, bidang usaha,
+                dan target pasar.
+
+                Gemini AI akan menganalisis kebutuhan
+                Anda dan memberikan satu rekomendasi
+                bisnis terbaik yang sesuai.
+
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-trophy"></i>
+
+                <h2>1</h2>
+
+                <span>Rekomendasi Terbaik</span>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                <h2>Gemini</h2>
+
+                <span>AI Model Terbaru</span>
+
+            </div>
+
+            <div class="mini-card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h2>24/7</h2>
+
+                <span>Siap Digunakan</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- GRID -->
+    <!-- ===================================== -->
+
+    <section class="grid">
+
+        <!-- ===================== -->
+        <!-- FORM -->
+        <!-- ===================== -->
+
+        <div class="card">
+
+            <h2>
+
+                🚀 Dapatkan Rekomendasi Bisnis
+
+            </h2>
+
+            <p class="desc">
+
+                Isi data berikut kemudian Gemini AI
+                akan memberikan rekomendasi bisnis
+                terbaik sesuai kondisi Anda.
+
+            </p>
+
+            <form id="businessForm">
+
+                <div class="form-group">
+
+                    <label>
+
+                        Modal Maksimal
+
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                                type="text"
+                                id="modal"
+                                placeholder="500000"
+                                required>
+
+                        <span>Rp</span>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+    <label>Bidang Usaha</label>
+
+    <input
+        type="text"
+        id="bidang"
+        placeholder="Contoh: Produk Digital, Kuliner, Fashion"
+        required>
+
+</div>
+
+
+
+                <div class="form-group">
+
+    <label>Target Pasar</label>
+
+    <input
+        type="text"
+        id="target"
+        placeholder="Contoh: Mahasiswa, Ibu Rumah Tangga, Karyawan"
+        required>
+
+</div>
+
+                <div class="button-group">
+
+                    <button
+                            id="generateBtn"
+                            type="submit">
+
+                        🚀 Analisis Sekarang
+
+                    </button>
+
+                    <button
+                            type="button"
+                            id="fillExampleBtn">
+
+                        📄 Isi Contoh
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ===================== -->
+        <!-- OUTPUT -->
+        <!-- ===================== -->
+
+        <div class="card output-card">
+
+            <div class="output-header">
+
+                <h2>
+
+                    ⭐ Rekomendasi Bisnis Terbaik
+
+                </h2>
+
+                <button
+                        class="copy-btn"
+                        id="copyBtn">
+
+                    📋 Salin Hasil
+
+                </button>
+
+            </div>
+
+            <div
+                    id="statusBox"
+                    class="hidden">
+
+            </div>
+
+            <div
+                    id="loadingBox"
+                    class="loading hidden">
+
+                <div class="spinner"></div>
+
+                <div>
+
+                    <h3>
+
+                        Gemini AI akan menganalisis data Anda...
+
+                    </h3>
+
+                    <p>
+
+                        Mohon tunggu sebentar.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+                    id="resultBox"
+                    class="result-box">
+
+                <div class="placeholder">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    <h3>
+
+                        Belum ada rekomendasi
+
+                    </h3>
+
+                    <p>
+
+                        Isi formulir di sebelah kiri
+                        kemudian klik
+                        <b>Analisis Sekarang</b>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAGS -->
+    <!-- ===================================== -->
+
+    <section class="card">
+    <h2>Inspirasi Penggunaan</h2>
+    <div class="tags">
+        <span>Modal kecil</span>
+        <span>Bisnis Online</span>
+        <span>Jualan Harian</span>
+        <span>Produk Digital</span>
+        <span>Target Mahasiswa</span>
+        <span>Target Ibu Rumah Tangga</span>
+        <span>Sampingan</span>
+        <span>Ide Kreatif</span>
+    </div>
+</section>
+
+    <!-- ===================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================== -->
+
+    <footer>
+
+        © 2026 BusinessGen AI.
+
+        Powered by Flask &
+        Gemini API 
+
+    </footer>
+
+</div>
+
+<script
+        src="{{ url_for('static',
+        filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
