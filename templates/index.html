@@ -3,15 +3,58 @@
 
 <head>
 
+    <!-- ================= SEO ================= -->
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>BusinessGen AI</title>
+    <title>
+        BusinessGen AI - AI Generator Ide Bisnis Berdasarkan Modal dan Target Pasar
+    </title>
+
+    <meta name="description"
+          content="BusinessGen AI membantu Anda menemukan rekomendasi ide bisnis terbaik berdasarkan modal, bidang usaha, dan target pasar menggunakan teknologi Google Gemini AI.">
+
+    <meta name="keywords"
+          content="AI bisnis, ide bisnis AI, generator ide bisnis, bisnis online, usaha modal kecil, AI Indonesia, BusinessGen AI">
+
+    <meta name="robots"
+          content="index, follow">
+
+    <link rel="canonical"
+          href="https://bisnisgenai.com">
+
+    <!-- ================= OPEN GRAPH ================= -->
+
+    <meta property="og:title"
+          content="BusinessGen AI">
+
+    <meta property="og:description"
+          content="Temukan ide bisnis terbaik menggunakan AI berdasarkan modal dan target pasar Anda.">
+
+    <meta property="og:type"
+          content="website">
+
+    <meta property="og:url"
+          content="https://bisnisgenai.com">
+
+    <!-- ================= FAVICON ================= -->
+
+    <!-- Ganti logo.png nanti jika sudah punya logo -->
+    <!-- Simpan logo pada folder static/logo.png -->
+
+    <link rel="icon"
+          type="image/png"
+          href="{{ url_for('static', filename='logo.png') }}">
+
+    <!-- ================= CSS ================= -->
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- ================= GOOGLE FONT ================= -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -22,6 +65,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet">
+
+    <!-- ================= FONT AWESOME ================= -->
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
@@ -40,7 +85,7 @@
 <div class="container">
 
     <!-- ===================================== -->
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <!-- ===================================== -->
 
     <section class="hero">
@@ -48,7 +93,9 @@
         <div class="hero-left">
 
             <div class="badge">
-                ✨ Powered by Flask • Gemini • Local AI
+
+                ✨ Powered by Google Gemini AI
+
             </div>
 
             <h1>
@@ -63,12 +110,9 @@
 
             <p>
 
-                Masukkan modal, bidang usaha,
-                dan target pasar.
-
-                Gemini AI akan menganalisis kebutuhan
-                Anda dan memberikan satu rekomendasi
-                bisnis terbaik yang sesuai.
+                Temukan rekomendasi ide bisnis terbaik berdasarkan
+                modal, bidang usaha, dan target pasar Anda menggunakan
+                kecerdasan buatan Google Gemini AI.
 
             </p>
 
@@ -92,7 +136,7 @@
 
                 <h2>Gemini</h2>
 
-                <span>AI Model Terbaru</span>
+                <span>AI Technology</span>
 
             </div>
 
@@ -111,14 +155,12 @@
     </section>
 
     <!-- ===================================== -->
-    <!-- GRID -->
+    <!-- FORM & OUTPUT -->
     <!-- ===================================== -->
 
     <section class="grid">
 
-        <!-- ===================== -->
-        <!-- FORM -->
-        <!-- ===================== -->
+        <!-- ================= FORM ================= -->
 
         <div class="card">
 
@@ -130,9 +172,9 @@
 
             <p class="desc">
 
-                Isi data berikut kemudian Gemini AI
-                akan memberikan rekomendasi bisnis
-                terbaik sesuai kondisi Anda.
+                Masukkan data berikut dan BusinessGen AI
+                akan memberikan satu rekomendasi bisnis
+                terbaik yang sesuai dengan kebutuhan Anda.
 
             </p>
 
@@ -162,29 +204,27 @@
 
                 <div class="form-group">
 
-    <label>Bidang Usaha</label>
+                    <label>Bidang Usaha</label>
 
-    <input
-        type="text"
-        id="bidang"
-        placeholder="Contoh: Produk Digital, Kuliner, Fashion"
-        required>
+                    <input
+                            type="text"
+                            id="bidang"
+                            placeholder="Contoh: Produk Digital, Kuliner, Fashion"
+                            required>
 
-</div>
-
-
+                </div>
 
                 <div class="form-group">
 
-    <label>Target Pasar</label>
+                    <label>Target Pasar</label>
 
-    <input
-        type="text"
-        id="target"
-        placeholder="Contoh: Mahasiswa, Ibu Rumah Tangga, Karyawan"
-        required>
+                    <input
+                            type="text"
+                            id="target"
+                            placeholder="Contoh: Mahasiswa, Ibu Rumah Tangga, Karyawan"
+                            required>
 
-</div>
+                </div>
 
                 <div class="button-group">
 
@@ -210,9 +250,7 @@
 
         </div>
 
-        <!-- ===================== -->
-        <!-- OUTPUT -->
-        <!-- ===================== -->
+        <!-- ================= OUTPUT ================= -->
 
         <div class="card output-card">
 
@@ -234,15 +272,12 @@
 
             </div>
 
-            <div
-                    id="statusBox"
-                    class="hidden">
-
+            <div id="statusBox"
+                 class="hidden">
             </div>
 
-            <div
-                    id="loadingBox"
-                    class="loading hidden">
+            <div id="loadingBox"
+                 class="loading hidden">
 
                 <div class="spinner"></div>
 
@@ -250,13 +285,13 @@
 
                     <h3>
 
-                        Gemini AI akan menganalisis data Anda...
+                        Gemini AI sedang menganalisis data Anda...
 
                     </h3>
 
                     <p>
 
-                        Mohon tunggu sebentar.
+                        Mohon tunggu beberapa saat.
 
                     </p>
 
@@ -264,9 +299,8 @@
 
             </div>
 
-            <div
-                    id="resultBox"
-                    class="result-box">
+            <div id="resultBox"
+                 class="result-box">
 
                 <div class="placeholder">
 
@@ -274,15 +308,14 @@
 
                     <h3>
 
-                        Belum ada rekomendasi
+                        Belum Ada Rekomendasi
 
                     </h3>
 
                     <p>
 
-                        Isi formulir di sebelah kiri
-                        kemudian klik
-                        <b>Analisis Sekarang</b>
+                        Isi formulir di sebelah kiri lalu klik
+                        <b>Analisis Sekarang</b>.
 
                     </p>
 
@@ -295,22 +328,31 @@
     </section>
 
     <!-- ===================================== -->
-    <!-- TAGS -->
+    <!-- INSPIRATION TAGS -->
     <!-- ===================================== -->
 
     <section class="card">
-    <h2>Inspirasi Penggunaan</h2>
-    <div class="tags">
-        <span>Modal kecil</span>
-        <span>Bisnis Online</span>
-        <span>Jualan Harian</span>
-        <span>Produk Digital</span>
-        <span>Target Mahasiswa</span>
-        <span>Target Ibu Rumah Tangga</span>
-        <span>Sampingan</span>
-        <span>Ide Kreatif</span>
-    </div>
-</section>
+
+        <h2>
+
+            Inspirasi Penggunaan
+
+        </h2>
+
+        <div class="tags">
+
+            <span>Modal Kecil</span>
+            <span>Bisnis Online</span>
+            <span>Jualan Harian</span>
+            <span>Produk Digital</span>
+            <span>Target Mahasiswa</span>
+            <span>Target Ibu Rumah Tangga</span>
+            <span>Sampingan</span>
+            <span>Ide Kreatif</span>
+
+        </div>
+
+    </section>
 
     <!-- ===================================== -->
     <!-- FOOTER -->
@@ -320,16 +362,20 @@
 
         © 2026 BusinessGen AI.
 
-        Powered by Flask &
-        Gemini API 
+        <br><br>
+
+        Built with Flask & Google Gemini AI.
+
+        <br>
+
+        Made in Indonesia 🇮🇩
 
     </footer>
 
 </div>
 
 <script
-        src="{{ url_for('static',
-        filename='script.js') }}">
+        src="{{ url_for('static', filename='script.js') }}">
 </script>
 
 </body>
