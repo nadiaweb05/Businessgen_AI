@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify
 from google import genai
 from dotenv import load_dotenv
+from flask import send_from_directory
 
 import os
 import json
@@ -97,6 +98,14 @@ Tidak boleh ada penjelasan.
 # ==========================================
 # HOME
 # ==========================================
+@app.route("/robots.txt")
+def robots():
+    return send_from_directory(app.root_path, "robots.txt")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    return send_from_directory(app.root_path, "sitemap.xml")
 
 @app.route("/")
 def home():
